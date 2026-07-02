@@ -1,0 +1,246 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --accent: #7c9fff;
+  --accent-soft: #a6c1ff;
+  --bg-1: #1a1c2c;
+  --bg-2: #2c1e3a;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #fff;
+  background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  overflow: hidden;
+  transition: background 1.2s ease;
+}
+
+body.mode-short {
+  --accent: #6be3c4;
+  --accent-soft: #a6f3dd;
+  --bg-1: #0f2a2a;
+  --bg-2: #133b33;
+}
+
+body.mode-long {
+  --accent: #ffb26b;
+  --accent-soft: #ffd3a6;
+  --bg-1: #2a1a12;
+  --bg-2: #3b2113;
+}
+
+.blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  filter: blur(60px);
+  opacity: 0.55;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: background 1.2s ease;
+}
+
+.b1 {
+  width: 380px;
+  height: 380px;
+  top: -100px;
+  left: -100px;
+  animation: float1 18s ease-in-out infinite;
+}
+
+.b2 {
+  width: 300px;
+  height: 300px;
+  bottom: -80px;
+  right: -60px;
+  background: var(--accent-soft);
+  animation: float2 22s ease-in-out infinite;
+}
+
+.b3 {
+  width: 260px;
+  height: 260px;
+  bottom: 20%;
+  left: 10%;
+  animation: float3 26s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(80px, 60px) scale(1.15); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-60px, -40px) scale(1.1); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -70px) scale(0.9); }
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 40px;
+}
+
+.modes {
+  display: flex;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+}
+
+.mode {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mode.active {
+  background: var(--accent);
+  color: #16161f;
+  font-weight: 600;
+}
+
+.timer-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.ring {
+  width: 220px;
+  height: 220px;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 10;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 628;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 1.2s ease;
+}
+
+.time-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+#time {
+  font-size: 44px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.mode-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.94);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #16161f;
+  font-weight: 600;
+  padding: 14px 36px;
+  border-radius: 999px;
+  font-size: 16px;
+}
+
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn.ghost.active {
+  background: var(--accent);
+  color: #16161f;
+}
+
+.stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 4px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.stat-label {
+  font-size: 11px;
+  opacity: 0.55;
+  text-align: center;
+}

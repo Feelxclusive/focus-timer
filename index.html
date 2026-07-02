@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fokus-Timer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="blobs" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <main class="app">
+    <div class="modes" role="tablist" aria-label="Modus">
+      <button class="mode active" data-mode="focus">Fokus</button>
+      <button class="mode" data-mode="short">Kurze Pause</button>
+      <button class="mode" data-mode="long">Lange Pause</button>
+    </div>
+
+    <div class="timer-wrap">
+      <svg class="ring" viewBox="0 0 220 220">
+        <circle class="ring-track" cx="110" cy="110" r="100" />
+        <circle class="ring-progress" cx="110" cy="110" r="100" />
+      </svg>
+      <div class="time-display">
+        <span id="time">25:00</span>
+        <span id="mode-label" class="mode-label">Fokus</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="reset" class="btn ghost" title="Zurücksetzen">↺</button>
+      <button id="toggle" class="btn primary">Start</button>
+      <button id="sound" class="btn ghost" title="Ambient-Sound">♪</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span id="stat-sessions" class="stat-value">0</span>
+        <span class="stat-label">Sessions heute</span>
+      </div>
+      <div class="stat">
+        <span id="stat-minutes" class="stat-value">0</span>
+        <span class="stat-label">Fokus-Minuten heute</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
