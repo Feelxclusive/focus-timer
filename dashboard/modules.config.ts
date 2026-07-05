@@ -1,6 +1,7 @@
 import type { ModuleDefinition } from '@/lib/module-types';
 import { WeatherWidget } from '@/modules/weather/Widget';
 import { CalendarWidget } from '@/modules/calendar/Widget';
+import { NotionBusinessWidget } from '@/modules/notion/Widget';
 
 /**
  * Zentrale Modul-Registry.
@@ -23,5 +24,13 @@ export const modules: ModuleDefinition[] = [
     order: 20,
     enabled: true,
     Widget: CalendarWidget,
+  },
+  {
+    id: 'notion',
+    title: 'Business-To-Dos',
+    icon: '✅',
+    order: 30,
+    enabled: true,
+    Widget: NotionBusinessWidget,
   },
 ];
