@@ -1,5 +1,6 @@
 import type { ModuleDefinition } from '@/lib/module-types';
 import { WeatherWidget } from '@/modules/weather/Widget';
+import { CalendarWidget } from '@/modules/calendar/Widget';
 
 /**
  * Zentrale Modul-Registry.
@@ -14,5 +15,13 @@ export const modules: ModuleDefinition[] = [
     fullWidth: true,
     enabled: true,
     Widget: WeatherWidget,
+  },
+  {
+    id: 'calendar',
+    title: 'Termine',
+    icon: '📅',
+    order: 20,
+    enabled: true,
+    Widget: CalendarWidget,
   },
 ];
