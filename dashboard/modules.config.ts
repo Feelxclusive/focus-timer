@@ -5,6 +5,9 @@ import { NotionBusinessWidget } from '@/modules/notion/Widget';
 import { BusinessWidget } from '@/modules/business/Widget';
 import { DartWidget } from '@/modules/dart/Widget';
 import { BriefingWidget } from '@/modules/briefing/Widget';
+import { HealthWidget } from '@/modules/health/Widget';
+import { StocksWidget } from '@/modules/stocks/Widget';
+import { RealEstateWidget } from '@/modules/realestate/Widget';
 
 /**
  * Zentrale Modul-Registry.
@@ -60,5 +63,32 @@ export const modules: ModuleDefinition[] = [
     fullWidth: true,
     enabled: true,
     Widget: BriefingWidget,
+  },
+
+  // ── Platzhalter für zukünftige Module ─────────────────────────────
+  // Zum Aktivieren: enabled auf true setzen und Widget/API befüllen.
+  {
+    id: 'health',
+    title: 'Gesundheit',
+    icon: '❤️',
+    order: 60,
+    enabled: false,
+    Widget: HealthWidget,
+  },
+  {
+    id: 'stocks',
+    title: 'Aktien & Depot',
+    icon: '📊',
+    order: 70,
+    enabled: false,
+    Widget: StocksWidget,
+  },
+  {
+    id: 'realestate',
+    title: 'Immobilien',
+    icon: '🏠',
+    order: 80,
+    enabled: false,
+    Widget: RealEstateWidget,
   },
 ];
