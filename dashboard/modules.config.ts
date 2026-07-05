@@ -2,6 +2,8 @@ import type { ModuleDefinition } from '@/lib/module-types';
 import { WeatherWidget } from '@/modules/weather/Widget';
 import { CalendarWidget } from '@/modules/calendar/Widget';
 import { NotionBusinessWidget } from '@/modules/notion/Widget';
+import { BusinessWidget } from '@/modules/business/Widget';
+import { DartWidget } from '@/modules/dart/Widget';
 
 /**
  * Zentrale Modul-Registry.
@@ -32,5 +34,21 @@ export const modules: ModuleDefinition[] = [
     order: 30,
     enabled: true,
     Widget: NotionBusinessWidget,
+  },
+  {
+    id: 'business',
+    title: 'Setter-Business',
+    icon: '📈',
+    order: 40,
+    enabled: true,
+    Widget: BusinessWidget,
+  },
+  {
+    id: 'dart',
+    title: 'Dart-Sparte',
+    icon: '🎯',
+    order: 50,
+    enabled: true,
+    Widget: DartWidget,
   },
 ];
