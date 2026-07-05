@@ -4,6 +4,7 @@ import { CalendarWidget } from '@/modules/calendar/Widget';
 import { NotionBusinessWidget } from '@/modules/notion/Widget';
 import { BusinessWidget } from '@/modules/business/Widget';
 import { DartWidget } from '@/modules/dart/Widget';
+import { BriefingWidget } from '@/modules/briefing/Widget';
 
 /**
  * Zentrale Modul-Registry.
@@ -50,5 +51,14 @@ export const modules: ModuleDefinition[] = [
     order: 50,
     enabled: true,
     Widget: DartWidget,
+  },
+  {
+    id: 'briefing',
+    title: 'Morgen-Briefing',
+    icon: '☀️',
+    order: 15,
+    fullWidth: true,
+    enabled: true,
+    Widget: BriefingWidget,
   },
 ];
