@@ -20,7 +20,11 @@ function gaussian(): number {
 }
 
 export function simulateThrow(target: AimTarget, level: BotLevel): Dart {
-  const aim = aimPoint(target);
+  let effective = target;
+  if (level.safeScoring && target.ring === "treble") {
+    effective = { seg: target.seg, ring: "single" };
+  }
+  const aim = aimPoint(effective);
   const finishing = target.ring === "double" || target.ring === "bullseye";
   const sigma = level.sigmaMm * (finishing ? level.doubleSigmaFactor : 1);
   const x = aim.x + gaussian() * sigma;
