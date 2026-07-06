@@ -44,8 +44,10 @@ export default function MatchRunner({ module, config, players, onExit, onRestart
     return () => clearTimeout(t);
   }, [botTurn, state, engine, players, current, addDart]);
 
-  // Sounds + toasts from engine events.
+  // Sounds + toasts from engine events. The hide timer lives in a ref so
+  // later state changes (e.g. bot darts) don't cancel it via effect cleanup.
   const lastSeq = useRef(0);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     const ev = (state as { lastEvent?: GameEvent }).lastEvent;
     if (!ev || ev.seq === lastSeq.current) return;
@@ -57,8 +59,8 @@ export default function MatchRunner({ module, config, players, onExit, onRestart
     else sfx.score();
     if (ev.text) {
       setToast(ev.text);
-      const t = setTimeout(() => setToast(null), 1100);
-      return () => clearTimeout(t);
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+      toastTimer.current = setTimeout(() => setToast(null), 1100);
     }
   }, [state, engine, players]);
 

@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "Dart Scorer",
   description: "Lokale Dart-Zähler-App: X01, Cricket, Shanghai, JDC Challenge u.v.m. – offline, mit Bot-Gegnern und Statistiken.",
   manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/icon-192.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
