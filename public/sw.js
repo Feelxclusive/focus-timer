@@ -7,23 +7,30 @@
  */
 const CACHE = "dart-scorer-v1";
 
+// Relative to this script's own URL, so the same file precaches correctly
+// whether the app is served from the domain root or a subpath like
+// /focus-timer/ (GitHub Pages) — no build-time patching needed.
 const PRECACHE = [
-  "/",
-  "/stats/",
-  "/players/",
-  "/settings/",
-  "/play/x01/",
-  "/play/cricket/",
-  "/play/around-the-clock/",
-  "/play/shanghai/",
-  "/play/killer/",
-  "/play/halve-it/",
-  "/play/bermuda/",
-  "/play/jdc/",
-  "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
+  "./",
+  "stats/",
+  "players/",
+  "settings/",
+  "play/x01/",
+  "play/cricket/",
+  "play/around-the-clock/",
+  "play/shanghai/",
+  "play/killer/",
+  "play/halve-it/",
+  "play/bermuda/",
+  "play/jdc/",
+  "manifest.webmanifest",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
 ];
+
+// Resolved once at startup: the app's home URL under whatever scope this SW
+// controls (root or subpath) — used as the offline navigation fallback.
+const HOME_URL = new URL(".", self.registration.scope).toString();
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -58,7 +65,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match("/"))),
+        .catch(() => caches.match(req).then((hit) => hit || caches.match(HOME_URL))),
     );
     return;
   }
